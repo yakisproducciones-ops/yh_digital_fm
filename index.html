@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0A09" />
+  <title>YH Digital FM — Isla de Margarita</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías Google: Montserrat para marca, Great Vibes para caligrafía "La que te enamora!" y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ESTILOS PERSONALIZADOS DE IDENTIDAD - YH DIGITAL FM (ISLA DE MARGARITA)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0B0A09;
+      --bg-charcoal: #141210;
+      --gold-bright: #F6DC87;
+      --gold-mid: #D4AF37;
+      --gold-deep: #8D6815;
+      --ivory: #F8F5EE;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Degradado metálico dorado en relieve para el título YH DIGITAL FM */
+    .gold-metallic-text {
+      background: linear-gradient(180deg, #FFF7D1 0%, #F6D87E 32%, #C69520 68%, #F7DA7E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.32));
+    }
+
+    .gold-script-glow {
+      background: linear-gradient(180deg, #FFF5C8 0%, #F4D26E 55%, #C69620 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.5));
+    }
+
+    /* Escenario Hero Superior centrado con iluminación cálida ámbar/dorada de estudio */
+    .hero-studio-bg {
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(235, 165, 52, 0.30) 0%, rgba(150, 92, 18, 0.14) 44%, rgba(11, 10, 9, 0) 74%),
+        linear-gradient(180deg, #120E0A 0%, #1C130B 56%, #0E0C0A 100%);
+    }
+
+    /* Líneas divisorias horizontales doradas con desvanecimiento elegante */
+    .gold-divider {
+      height: 1.5px;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, rgba(246, 220, 135, 0.78) 50%, rgba(212, 175, 55, 0.08) 100%);
+    }
+
+    /* Píldora superior EN VIVO con punto rojo intermitente */
+    .live-pill-top {
+      background: linear-gradient(180deg, rgba(45, 14, 14, 0.9) 0%, rgba(24, 12, 11, 0.95) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.28);
+    }
+
+    .red-pulse-dot {
+      animation: liveRedBlink 1.15s infinite ease-in-out;
+    }
+
+    @keyframes liveRedBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 8px #ef4444, 0 0 14px #dc2626;
+      }
+      50% {
+        opacity: 0.25;
+        transform: scale(0.78);
+        box-shadow: 0 0 2px #ef4444;
+      }
+    }
+
+    /* Etiqueta lateral derecha ((•)) EN VIVO roja intermitente */
+    .live-badge-right {
+      border: 1px solid rgba(239, 68, 68, 0.75);
+      background: rgba(127, 29, 29, 0.25);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.28);
+      animation: badgeGlowPulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes badgeGlowPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.65); }
+      50% { box-shadow: 0 0 18px rgba(239, 68, 68, 0.55); border-color: rgba(248, 113, 113, 0.95); }
+    }
+
+    /* Círculo central del locutor con borde metálico dorado y resplandor tenue */
+    .host-medallion {
+      border-radius: 9999px;
+      padding: 6px;
+      background: linear-gradient(145deg, #FFF5C8 0%, #E7C35B 32%, #9B7114 68%, #F8DF8B 100%);
+      border: 2px solid rgba(255, 243, 194, 0.85);
+      box-shadow:
+        0 0 0 2px rgba(141, 104, 21, 0.65),
+        0 0 24px rgba(246, 220, 135, 0.34),
+        0 10px 26px rgba(0, 0, 0, 0.9);
+      animation: subtleAmbientGlow 3.2s infinite ease-in-out;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @keyframes subtleAmbientGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(141, 104, 21, 0.55),
+          0 0 18px rgba(246, 220, 135, 0.22),
+          0 10px 26px rgba(0, 0, 0, 0.9);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px rgba(246, 220, 135, 0.85),
+          0 0 38px rgba(246, 220, 135, 0.52),
+          0 10px 26px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    .host-medallion.is-playing {
+      animation: activePlayingGlow 1.9s infinite ease-in-out;
+    }
+
+    @keyframes activePlayingGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(246, 220, 135, 0.75),
+          0 0 28px rgba(246, 220, 135, 0.45),
+          0 0 54px rgba(212, 175, 55, 0.22),
+          0 10px 26px rgba(0, 0, 0, 0.9);
+      }
+      50% {
+        box-shadow:
+          0 0 0 3px rgba(255, 245, 200, 0.98),
+          0 0 46px rgba(246, 220, 135, 0.78),
+          0 0 82px rgba(212, 175, 55, 0.38),
+          0 10px 26px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    /* Botón central Play/Pausa metálico dorado */
+    .play-gold-btn {
+      background:
+        radial-gradient(circle at 35% 30%, #FFF7CE 0%, #F2D272 38%, #C69520 75%, #8D6510 100%);
+      box-shadow:
+        0 0 0 3px rgba(246, 220, 135, 0.32),
+        0 8px 26px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(255, 250, 224, 0.8);
+    }
+
+    /* Ondas doradas concéntricas alrededor del botón Play */
+    .ripple-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px solid rgba(246, 220, 135, 0.28);
+      pointer-events: none;
+      opacity: 0.45;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .ripple-ring-1 { transform: scale(1.06); }
+    .ripple-ring-2 { transform: scale(1.22); opacity: 0.28; }
+    .ripple-ring-3 { transform: scale(1.38); opacity: 0.16; }
+
+    .is-playing .ripple-ring-1 { animation: rippleExpand 1.9s infinite ease-out; }
+    .is-playing .ripple-ring-2 { animation: rippleExpand 1.9s infinite ease-out 0.45s; }
+    .is-playing .ripple-ring-3 { animation: rippleExpand 1.9s infinite ease-out 0.9s; }
+
+    @keyframes rippleExpand {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    /* Botones cuadrados redondeados oscuros con borde dorado */
+    .gold-icon-box {
+      background: linear-gradient(180deg, #1B1814 0%, #100E0C 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F3D27A;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .gold-icon-box:hover, .gold-icon-box:active {
+      border-color: #FFF0B8;
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Slider de volumen dorado */
+    input[type="range"].gold-volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    input[type="range"].gold-volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF4C2, #D4AF37);
+      border: 1px solid #FFF8DC;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(246, 220, 135, 0.8);
+    }
+
+    /* Tarjeta de espacio publicitario inferior */
+    .ad-card-gold {
+      background: linear-gradient(135deg, #18140F 0%, #231B12 52%, #15120E 100%);
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .ad-cta-gold {
+      background: linear-gradient(180deg, #F8DF8B 0%, #D4AF37 60%, #B3861D 100%);
+      color: #120F0A;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+  </style>
+</head>
+
+<body class="w-full min-h-[100dvh] flex flex-col justify-between bg-[#0B0A09] text-[#F8F5EE] select-none">
+
+  <!-- Contenedor principal fluido de esquina a esquina -->
+  <div class="w-full max-w-4xl mx-auto flex-1 flex flex-col justify-between">
+
+    <!-- ======================================================================
+         HERO BANNER SUPERIOR CENTRADO E IMPONENTE
+         ====================================================================== -->
+    <section class="relative w-full hero-studio-bg pt-3 pb-20 sm:pb-24 px-4 sm:px-8 overflow-visible">
+      <!-- Barra Superior Sutil con Menú, Píldora EN VIVO Intermitente y Búsqueda/Programación -->
+      <header class="relative z-20 w-full flex items-center justify-between mb-2">
+        <button id="btnOpenDrawer" type="button" class="w-10 h-10 rounded-xl flex items-center justify-center text-[#E5C567] hover:bg-white/5 transition" aria-label="Abrir menú">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <div class="live-pill-top px-4 py-1.5 rounded-full flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 red-pulse-dot"></span>
+          <span class="text-xs font-extrabold tracking-widest text-white uppercase">EN VIVO</span>
+        </div>
+
+        <button id="btnOpenSearch" type="button" class="w-10 h-10 rounded-xl flex items-center justify-center text-[#E5C567] hover:bg-white/5 transition" aria-label="Buscar programa o locutor">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Resplandor cálido central de estudio -->
+      <div class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-72 sm:w-96 h-32 rounded-full bg-[#E59A24]/22 blur-3xl"></div>
+
+      <!-- Bloque Tipográfico Protagonista Bien Centrado y de Gran Escala -->
+      <div class="relative z-10 w-full flex flex-col items-center justify-center text-center">
+        <div class="inline-flex items-baseline justify-center gap-2 sm:gap-3 flex-nowrap">
+          <h1 class="font-display text-3xl sm:text-5xl md:text-[54px] font-black tracking-[0.04em] gold-metallic-text leading-none whitespace-nowrap">
+            YH DIGITAL
+          </h1>
+          <span class="font-display text-3xl sm:text-5xl md:text-[54px] font-black tracking-[0.04em] gold-metallic-text leading-none whitespace-nowrap">
+            FM
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm md:text-base font-bold tracking-[0.26em] uppercase text-[#F5E19E] mt-1.5">
+          ISLA DE MARGARITA
+        </p>
+
+        <p class="font-script text-3xl sm:text-4xl md:text-5xl gold-script-glow leading-none mt-1">
+          La que te enamora!
+        </p>
+      </div>
+
+      <!-- ====================================================================
+           CÍRCULO CENTRAL DEL LOCUTOR CON BORDE DORADO
+           ==================================================================== -->
+      <div class="absolute left-1/2 -bottom-16 sm:-bottom-18 -translate-x-1/2 z-20 flex flex-col items-center">
+        <div id="hostMedallion" class="host-medallion w-[136px] h-[136px] sm:w-[152px] sm:h-[152px]">
+          <div class="w-full h-full rounded-full overflow-hidden bg-[#171411] border-2 border-[#1A140B] flex items-center justify-center">
+            <img
+              id="hostAvatarImg"
+              src="img/yakis.jpg"
+              alt="Locutor Al Aire en Cabina"
+              onerror="this.onerror=null; this.src=buildCabinPortraitSvg('AL AIRE');"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Línea divisoria dorada que cruza justo por detrás del círculo del locutor -->
+    <div class="gold-divider"></div>
+
+    <!-- ======================================================================
+         ZONA CENTRAL: IDENTIFICACIÓN "Al Aire: (Nombre)" + CONTROLES
+         ====================================================================== -->
+    <section class="w-full px-4 sm:px-8 pt-[72px] sm:pt-20 pb-2 flex flex-col items-center">
+      <!-- Etiqueta: Al Aire: (Nombre) -->
+      <div class="text-center mb-3 sm:mb-4">
+        <p id="hostOnAirLabel" class="text-sm sm:text-base font-bold text-[#F6E3A6] tracking-wide">
+          Al Aire: Yakis Mendoza
+        </p>
+        <p id="hostProgramSub" class="text-xs sm:text-sm text-[#B8AE9A]">
+          En Cabina • Amanecer Margariteño
+        </p>
+      </div>
+
+      <!-- FILA DE CONTROLES -->
+      <div class="w-full grid grid-cols-3 items-center gap-2 sm:gap-4 my-1">
+
+        <!-- Columna Izquierda -->
+        <div class="flex flex-col items-start gap-3">
+          <!-- Control de volumen con icono dorado -->
+          <div class="flex items-center gap-1.5 sm:gap-2 w-full max-w-[135px]">
+            <button id="btnMute" type="button" class="text-[#E8C86B] hover:text-white shrink-0" aria-label="Silenciar">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="volumeSlider" type="range" min="0" max="100" value="85" class="gold-volume-slider w-full" aria-label="Volumen" />
+          </div>
+
+          <!-- Iconos WhatsApp y Llamada -->
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <a id="linkWhatsAppIcon" href="https://wa.me/584120000000?text=Hola%20YH%20Digital%20FM%2C%20saludos%20desde%20la%20App" target="_blank" rel="noopener noreferrer" class="gold-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center" title="WhatsApp Cabina">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </a>
+            <a id="linkPhoneCall" href="tel:+584120000000" class="gold-icon-box w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center" title="Llamar a Cabina">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Central: Gran Botón Play/Pausa Dorado con Ondas Concéntricas -->
+        <div id="playCenterWrapper" class="relative flex items-center justify-center">
+          <span class="ripple-ring ripple-ring-1 w-24 h-24 sm:w-28 sm:h-28"></span>
+          <span class="ripple-ring ripple-ring-2 w-24 h-24 sm:w-28 sm:h-28"></span>
+          <span class="ripple-ring ripple-ring-3 w-24 h-24 sm:w-28 sm:h-28"></span>
+
+          <div class="p-2 rounded-full border border-[#D4AF37]/35 bg-[#120F0C]/80">
+            <button id="btnPlayPause" type="button" class="play-gold-btn w-[74px] h-[74px] sm:w-[86px] sm:h-[86px] rounded-full flex items-center justify-center text-[#1A140B] active:scale-95 transition cursor-pointer" aria-label="Reproducir o pausar transmisión">
+              <svg id="iconPlay" class="w-8 h-8 sm:w-9 sm:h-9 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <svg id="iconPause" class="w-8 h-8 sm:w-9 sm:h-9 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="flex flex-col items-end gap-3">
+          <!-- Etiqueta ((•)) EN VIVO roja intermitente -->
+          <div class="live-badge-right px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-red-400 red-pulse-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/>
+            </svg>
+            <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-red-300 uppercase">EN VIVO</span>
+          </div>
+
+          <!-- Iconos Instagram, Web y Compartir -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="gold-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center" title="Instagram Oficial">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#web" id="btnWebLink" class="gold-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center" title="Sitio Web">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </a>
+            <button id="btnShareApp" type="button" class="gold-icon-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center" title="Compartir YH Digital FM">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           VISUALIZADOR DE ONDA DORADA Y METADATOS DE LA CANCIÓN EN VIVO
+           ==================================================================== -->
+      <div class="w-full h-14 sm:h-16 my-2">
+        <canvas id="audioWaveCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="text-center space-y-1 mt-0.5">
+        <p id="genreLabel" class="text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#E4C56A]">
+          ESTILO POP ROMÁNTICO
+        </p>
+        <p class="text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#B5AC9A]">
+          AHORA SONANDO:
+        </p>
+        <h2 id="nowPlayingSong" class="text-base sm:text-xl font-bold text-white tracking-tight px-2">
+          Jose Luis Rodriguez - Agradecido
+        </h2>
+        <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#DFC068]">
+          YH DIGITAL FM • TU RADIO
+        </p>
+        <div class="pt-1">
+          <span class="inline-block px-3.5 py-0.5 rounded-full border border-[#D4AF37]/45 bg-[#16130F] text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-[#E2C878]">
+            VENEZUELA • ISLA DE MARGARITA
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BARRA DE ACCESOS RÁPIDOS (4 COLUMNAS)
+         ====================================================================== -->
+    <section class="w-full mt-2">
+      <div class="gold-divider"></div>
+      <div class="grid grid-cols-4 w-full py-2.5 px-2 sm:px-6 bg-[#0F0D0B]">
+        <!-- 1. WhatsApp Cabina -->
+        <a id="quickWhatsapp" href="https://wa.me/584120000000?text=Hola%20YH%20Digital%20FM%2C%20les%20escucho%20en%20vivo" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 text-[#E5C567] hover:text-white transition active:scale-95">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-medium text-[#EFE8D8] text-center leading-tight">WhatsApp Cabina</span>
+        </a>
+
+        <!-- 2. Pedir Canción -->
+        <button id="btnOpenSongRequest" type="button" class="flex flex-col items-center justify-center gap-1 text-[#E5C567] hover:text-white transition active:scale-95">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-medium text-[#EFE8D8] text-center leading-tight">Pedir Canción</span>
+        </button>
+
+        <!-- 3. Programación -->
+        <button id="btnOpenScheduleModal" type="button" class="flex flex-col items-center justify-center gap-1 text-[#E5C567] hover:text-white transition active:scale-95">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <rect x="7" y="14" width="3" height="3" fill="currentColor"/>
+            <rect x="14" y="14" width="3" height="3" fill="currentColor"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-medium text-[#EFE8D8] text-center leading-tight">Programación</span>
+        </button>
+
+        <!-- 4. Redes -->
+        <button id="btnOpenSocialsModal" type="button" class="flex flex-col items-center justify-center gap-1 text-[#E5C567] hover:text-white transition active:scale-95">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-medium text-[#EFE8D8] text-center leading-tight">Redes</span>
+        </button>
+      </div>
+      <div class="gold-divider"></div>
+    </section>
+
+    <!-- ======================================================================
+         ESPACIO PUBLICITARIO INFERIOR ROTATIVO CON PUNTOS DE PAGINACIÓN
+         ====================================================================== -->
+    <footer class="w-full px-3 sm:px-6 pt-2.5 pb-4 bg-[#0B0A09]">
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/40"></span>
+        <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-[#CBB882]">
+          ESPACIO PUBLICITARIO
+        </span>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/40"></span>
+      </div>
+
+      <!-- Tarjeta del Patrocinador Activo -->
+      <div id="sponsorBannerCard" class="ad-card-gold min-h-[76px] sm:min-h-[86px] rounded-2xl px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center justify-between gap-3 transition-all">
+        <div class="w-[52px] h-[52px] sm:w-[58px] sm:h-[58px] rounded-full border-2 border-[#F3D27A]/75 bg-[#120F0B] flex items-center justify-center shrink-0 overflow-hidden shadow">
+          <img
+            id="sponsorLogoImg"
+            src="https://placehold.co/120x120/14110D/F3D27A?text=EL+FARO"
+            alt="Logo Patrocinador"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <h3 id="sponsorTitle" class="text-xs sm:text-[15px] font-extrabold uppercase tracking-wide text-[#F7E39C] truncate">
+            RESTAURANTE EL FARO
+          </h3>
+          <p id="sponsorDesc" class="text-[11px] sm:text-xs text-[#E4DEC9] leading-snug line-clamp-2">
+            Gastronomía y Tradición en Margarita • Patrocinante Oficial de YH Digital FM
+          </p>
+        </div>
+
+        <a
+          id="sponsorCtaLink"
+          href="https://wa.me/584120000000?text=Hola%2C%20vi%20el%20anuncio%20de%20Restaurante%20El%20Faro%20en%20YH%20Digital%20FM"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ad-cta-gold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold shrink-0 hover:brightness-110 active:scale-95 transition"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>¡Contáctanos!</span>
+        </a>
+      </div>
+
+      <!-- Puntos indicadores de paginación del carrusel publicitario -->
+      <div id="adPaginationDots" class="flex items-center justify-center gap-1.5 mt-2.5"></div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       MENÚ LATERAL DESLIZABLE
+       ======================================================================== -->
+  <div id="sideDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75">
+    <aside class="w-72 sm:w-80 h-full bg-[#12100E] border-r border-[#D4AF37]/40 p-5 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between border-b border-[#D4AF37]/25 pb-4">
+          <div>
+            <p class="font-display text-lg font-black gold-metallic-text">YH DIGITAL FM</p>
+            <p class="text-[11px] text-[#CBB882]">Isla de Margarita • Venezuela</p>
+          </div>
+          <button id="btnCloseDrawer" type="button" class="text-2xl text-[#E5C567] hover:text-white">&times;</button>
+        </div>
+        <nav class="mt-5 space-y-2.5 text-sm">
+          <button type="button" data-modal="scheduleModal" class="drawer-action w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37]/15 text-[#F6E3A6] font-medium transition">
+            Programación y Locutores
+          </button>
+          <button type="button" data-modal="songRequestModal" class="drawer-action w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37]/15 text-[#F6E3A6] font-medium transition">
+            Pedir Canción a Cabina
+          </button>
+          <button type="button" data-modal="streamConfigModal" class="drawer-action w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37]/15 text-[#F6E3A6] font-medium transition">
+            Configurar Transmisión &amp; Cabina
+          </button>
+        </nav>
+      </div>
+      <div class="border-t border-[#D4AF37]/20 pt-3 text-[11px] text-[#9E9585]">
+        YH Digital FM • La que te enamora!
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONFIGURAR TRANSMISIÓN EN VIVO Y LOCUTOR
+       ======================================================================== -->
+  <div id="streamConfigModal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#141210] border border-[#D4AF37]/55 p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 class="font-display text-base font-bold text-[#F6DC87]">Configurar Stream &amp; Al Aire</h3>
+        <button type="button" class="close-modal text-xl text-[#A89F91] hover:text-white">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Enlace del Streaming (MP3 / AAC)</label>
+          <input id="inputStreamUrl" type="url" value="https://stream.zeno.fm/5evm188wfy8uv" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[#E4C56A] font-semibold mb-1">Al Aire: (Nombre)</label>
+            <input id="inputHostName" type="text" value="Yakis Mendoza" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+          </div>
+          <div>
+            <label class="block text-[#E4C56A] font-semibold mb-1">Subtítulo Programa</label>
+            <input id="inputProgramName" type="text" value="En Cabina • Amanecer Margariteño" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Foto del Locutor (ej. img/yakis.jpg o enlace https://)</label>
+          <input id="inputHostPhoto" type="text" value="img/yakis.jpg" placeholder="img/yakis.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">WhatsApp Cabina (con código de país)</label>
+          <input id="inputWhatsappNum" type="text" value="584120000000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Canción / Programa en pantalla</label>
+          <input id="inputSongTitle" type="text" value="Jose Luis Rodriguez - Agradecido" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+      </div>
+      <button id="btnSaveStreamConfig" type="button" class="w-full py-2.5 rounded-xl ad-cta-gold font-bold text-xs uppercase tracking-wider">
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast de aviso elegante -->
+  <div id="toastBanner" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#171410] border border-[#F6DC87] text-xs font-semibold text-[#F6DC87] shadow-xl">
+    Listo
+  </div>
+
+  <!-- ========================================================================
+       MODAL: PROGRAMACIÓN Y LOCUTORES ("AL AIRE")
+       ======================================================================== -->
+  <div id="scheduleModal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#141210] border border-[#D4AF37]/55 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 class="font-display text-base font-bold text-[#F6DC87]">Programación &amp; Locutores</h3>
+        <button type="button" class="close-modal text-xl text-[#A89F91] hover:text-white">&times;</button>
+      </div>
+      <div id="scheduleModalList" class="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: PEDIR UNA CANCIÓN A CABINA
+       ======================================================================== -->
+  <div id="songRequestModal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#141210] border border-[#D4AF37]/55 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 class="font-display text-base font-bold text-[#F6DC87]">Pedir Canción a Cabina</h3>
+        <button type="button" class="close-modal text-xl text-[#A89F91] hover:text-white">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Tu Nombre</label>
+          <input id="reqListenerName" type="text" placeholder="Ej. María González" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Canción o Artista</label>
+          <input id="reqSongName" type="text" placeholder="Ej. Franco De Vita - Te Amo" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+        <div>
+          <label class="block text-[#E4C56A] font-semibold mb-1">Saludo o Dedicatoria</label>
+          <input id="reqDedication" type="text" placeholder="Un saludo especial para..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-white focus:outline-none focus:border-[#F6DC87]" />
+        </div>
+      </div>
+      <button id="btnSendSongRequest" type="button" class="w-full py-2.5 rounded-xl ad-cta-gold font-bold text-xs uppercase tracking-wider">
+        Enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: REDES SOCIALES OFICIALES
+       ======================================================================== -->
+  <div id="socialsModal" class="app-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141210] border border-[#D4AF37]/55 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 class="font-display text-base font-bold text-[#F6DC87]">Redes de YH Digital FM</h3>
+        <button type="button" class="close-modal text-xl text-[#A89F91] hover:text-white">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <a id="socialWhatsappLink" href="https://wa.me/584120000000" target="_blank" rel="noopener noreferrer" class="block w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-[#F6E3A6] font-semibold hover:border-[#F6DC87]">
+          WhatsApp Oficial de Cabina
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="block w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-[#F6E3A6] font-semibold hover:border-[#F6DC87]">
+          Instagram • @yhdigitalfm
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="block w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/35 text-[#F6E3A6] font-semibold hover:border-[#F6DC87]">
+          Facebook • YH Digital FM Margarita
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reproductor HTML5 para transmisión en vivo -->
+  <audio id="liveStreamPlayer" preload="none"></audio>
+
+  <!-- ========================================================================
+       JAVASCRIPT: AUDIO EN VIVO, METADATOS, LOCUTORES Y CARRUSEL PUBLICITARIO
+       ======================================================================== -->
+  <script>
+    function buildCabinPortraitSvg(badgeText) {
+      const safeBadge = String(badgeText || "FM")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><radialGradient id="bg" cx="50%" cy="32%" r="68%"><stop offset="0%" stop-color="#422e12"/><stop offset="100%" stop-color="#110e0a"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff5c8"/><stop offset="50%" stop-color="#e5be52"/><stop offset="100%" stop-color="#9c7014"/></linearGradient></defs><rect width="240" height="240" fill="url(#bg)"/><circle cx="120" cy="86" r="35" fill="url(#gold)"/><path d="M46 214c9-43 37-68 74-68s65 25 74 68" fill="url(#gold)"/><path d="M74 82c0-26 21-46 46-46s46 20 46 46" fill="none" stroke="#f6dc87" stroke-width="5" stroke-linecap="round"/><rect x="64" y="74" width="14" height="28" rx="6" fill="#f6dc87"/><rect x="162" y="74" width="14" height="28" rx="6" fill="#f6dc87"/><rect x="86" y="182" width="68" height="24" rx="12" fill="#0d0b08" stroke="#f6dc87" stroke-width="2"/><text x="120" y="198" text-anchor="middle" fill="#f6dc87" font-family="Montserrat, sans-serif" font-size="11" font-weight="800">${safeBadge}</text></svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    const CABIN_AVATAR_SVG = buildCabinPortraitSvg("AL AIRE");
+
+    const STATION_CONFIG = {
+      streamUrl: "https://stream.zeno.fm/5evm188wfy8uv",
+      whatsapp: "584120000000",
+      currentSong: "Jose Luis Rodriguez - Agradecido",
+      programs: [
+        {
+          startHour: 6,
+          endHour: 9,
+          time: "06:00 AM - 09:00 AM",
+          title: "Amanecer Margariteño",
+          hostName: "Yakis Mendoza",
+          genre: "MAGAZINE Y VARIEDADES",
+          photo: "img/yakis.jpg",
+          fallbackBadge: "YAKIS"
+        },
+        {
+          startHour: 9,
+          endHour: 12,
+          time: "09:00 AM - 12:00 PM",
+          title: "Contigo en la Mañana",
+          hostName: "Gerardo",
+          genre: "ÉXITOS Y ENTRETENIMIENTO",
+          photo: "img/gerardo.jpg",
+          fallbackBadge: "GERARDO"
+        },
+        {
+          startHour: 12,
+          endHour: 15,
+          time: "12:00 PM - 03:00 PM",
+          title: "Tarde Romántica",
+          hostName: "Iraima",
+          genre: "ESTILO POP ROMÁNTICO",
+          photo: "img/iraima.jpg",
+          fallbackBadge: "IRAIMA"
+        },
+        {
+          startHour: 15,
+          endHour: 18,
+          time: "03:00 PM - 06:00 PM",
+          title: "Conexión Musical",
+          hostName: "Hernán",
+          genre: "VARIEDAD TROPICAL Y POP",
+          photo: "img/hernsn.jpg",
+          fallbackBadge: "HERNAN"
+        },
+        {
+          startHour: 18,
+          endHour: 21,
+          time: "06:00 PM - 09:00 PM",
+          title: "Noches que Enamoran",
+          hostName: "Leidys",
+          genre: "BALADAS Y CLÁSICOS",
+          photo: "img/leidys.jpg",
+          fallbackBadge: "LEIDYS"
+        },
+        {
+          startHour: 21,
+          endHour: 24,
+          time: "09:00 PM - 12:00 AM",
+          title: "Generación 80 & Retro",
+          hostName: "Andrés Hernández",
+          genre: "ÉXITOS RETRO DORADOS",
+          photo: "img/andres.jpg",
+          fallbackBadge: "ANDRES"
+        }
+      ],
+      sponsors: [
+        {
+          name: "RESTAURANTE EL FARO",
+          desc: "Gastronomía y Tradición en Margarita • Patrocinante Oficial de YH Digital FM",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=EL+FARO",
+          waText: "Hola, vi el anuncio de Restaurante El Faro en YH Digital FM"
+        },
+        {
+          name: "HOTEL PERLA CARIBE",
+          desc: "Descanso frente al mar en Isla de Margarita • Reserva con tarifa especial oyente",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=PERLA",
+          waText: "Hola, consulto por la promoción de Hotel Perla Caribe en YH Digital FM"
+        },
+        {
+          name: "BOUTIQUE ORO MAR",
+          desc: "Moda, elegancia y accesorios exclusivos en Porlamar • Visítanos hoy",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=ORO+MAR",
+          waText: "Hola, vi Boutique Oro Mar en la app de YH Digital FM"
+        },
+        {
+          name: "AUTO REPUESTOS MARGARITA",
+          desc: "Todo para tu vehículo con entrega rápida en toda la isla",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=AUTOS",
+          waText: "Hola, necesito cotizar un repuesto visto en YH Digital FM"
+        },
+        {
+          name: "CAFÉ & PANADERÍA LA ISLA",
+          desc: "El mejor café recién colado y pan artesanal cada mañana",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=CAFE",
+          waText: "Hola, quiero hacer un pedido a Café La Isla desde YH Digital FM"
+        },
+        {
+          name: "ANÚNCIATE AQUÍ 24/7",
+          desc: "Destaca tu marca comercial en nuestra app oficial • Contáctanos ahora",
+          logo: "https://placehold.co/120x120/14110D/F3D27A?text=YH+ADS",
+          waText: "Hola YH Digital FM, deseo información para anunciar mi negocio en la App"
+        }
+      ]
+    };
+
+    let isPlaying = false;
+    let currentAdIndex = 0;
+    let adCarouselTimer = null;
+    let reconnectTimer = null;
+    let metadataTimer = null;
+    let liveEventSource = null;
+    let manualSongOverride = false;
+    let hasLiveMetadata = false;
+    let jsonpScriptTag = null;
+
+    const audioPlayer = document.getElementById("liveStreamPlayer");
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const iconPlay = document.getElementById("iconPlay");
+    const iconPause = document.getElementById("iconPause");
+    const playCenterWrapper = document.getElementById("playCenterWrapper");
+    const hostMedallion = document.getElementById("hostMedallion");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const btnMute = document.getElementById("btnMute");
+    const waveCanvas = document.getElementById("audioWaveCanvas");
+    const waveCtx = waveCanvas.getContext("2d");
+
+    /* ------------------------------------------------------------------------
+       1. REPRODUCCIÓN DIRECTA DE LA TRANSMISIÓN EN VIVO Y METADATOS
+       ------------------------------------------------------------------------ */
+    function connectLiveStream() {
+      const baseUrl = (STATION_CONFIG.streamUrl || "").trim();
+      if (!baseUrl) return;
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      audioPlayer.src = `${baseUrl}${sep}t=${Date.now()}`;
+      audioPlayer.volume = Number(volumeSlider.value) / 100;
+      startMetadataSync();
+      return audioPlayer.play();
+    }
+
+    function extractZenoMountId(urlStr) {
+      try {
+        const match = urlStr.match(/zeno\.fm\/([a-zA-Z0-9_-]+)/i);
+        return match ? match[1] : "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function updateNowPlayingDisplay(songText) {
+      const clean = (songText || "").trim();
+      if (!clean) return;
+      hasLiveMetadata = true;
+      STATION_CONFIG.currentSong = clean;
+      const songEl = document.getElementById("nowPlayingSong");
+      if (songEl) songEl.textContent = clean;
+      const cfgInput = document.getElementById("inputSongTitle");
+      if (cfgInput && !manualSongOverride) cfgInput.value = clean;
+    }
+
+    function extractTitleFromPayload(payload) {
+      if (!payload) return "";
+      if (typeof payload === "string") {
+        const trimmed = payload.replace(/^data:\s*/i, "").trim();
+        if (!trimmed || trimmed === "{}" || trimmed === "null" || trimmed === "undefined" || trimmed === ": ping") return "";
+        try {
+          return extractTitleFromPayload(JSON.parse(trimmed));
+        } catch (e) {
+          if (trimmed.length > 1 && trimmed.length < 200 && !trimmed.startsWith("{")) {
+            return trimmed;
+          }
+          return "";
+        }
+      }
+      if (Array.isArray(payload)) {
+        for (const item of payload) {
+          const found = extractTitleFromPayload(item);
+          if (found) return found;
+        }
+        return "";
+      }
+      if (typeof payload === "object") {
+        const direct =
+          payload.title ||
+          payload.streamTitle ||
+          payload.nowPlaying ||
+          payload.now_playing ||
+          payload.song ||
+          payload.track ||
+          payload.artist_title ||
+          payload.dj ||
+          payload.autodj ||
+          "";
+        if (typeof direct === "string" && direct.trim()) return direct.trim();
+        if (payload.metadata) {
+          const fromMeta = extractTitleFromPayload(payload.metadata);
+          if (fromMeta) return fromMeta;
+        }
+        if (payload.data) {
+          const fromData = extractTitleFromPayload(payload.data);
+          if (fromData) return fromData;
+        }
+      }
+      return "";
+    }
+
+    function requestZenoJsonp(mountId) {
+      if (!mountId) return;
+      try {
+        if (jsonpScriptTag && jsonpScriptTag.parentNode) {
+          jsonpScriptTag.parentNode.removeChild(jsonpScriptTag);
+        }
+        const cbName = "yhZenoMetaCb_" + Date.now();
+        window[cbName] = (data) => {
+          try {
+            if (!manualSongOverride) {
+              const title = extractTitleFromPayload(data);
+              if (title && title.toLowerCase() !== "unknown") {
+                updateNowPlayingDisplay(title);
+              }
+            }
+          } finally {
+            try { delete window[cbName]; } catch (e) {}
+            if (jsonpScriptTag && jsonpScriptTag.parentNode) {
+              jsonpScriptTag.parentNode.removeChild(jsonpScriptTag);
+            }
+          }
+        };
+        jsonpScriptTag = document.createElement("script");
+        jsonpScriptTag.src = `https://api.zeno.fm/mounts/${encodeURIComponent(mountId)}/metadata?callback=${cbName}&_=${Date.now()}`;
+        jsonpScriptTag.onerror = () => {
+          try { delete window[cbName]; } catch (e) {}
+        };
+        document.body.appendChild(jsonpScriptTag);
+      } catch (e) {}
+    }
+
+    function connectZenoEventStream(mountId) {
+      if (!mountId || typeof EventSource === "undefined") return;
+      try {
+        if (liveEventSource) {
+          liveEventSource.close();
+          liveEventSource = null;
+        }
+        const sseUrl = `https://api.zeno.fm/mounts/metadata/subscribe/${encodeURIComponent(mountId)}`;
+        liveEventSource = new EventSource(sseUrl);
+        const handleMetaEvent = (event) => {
+          if (manualSongOverride || !event || !event.data) return;
+          const title = extractTitleFromPayload(event.data);
+          if (title && title.toLowerCase() !== "unknown") {
+            updateNowPlayingDisplay(title);
+          }
+        };
+        liveEventSource.onmessage = handleMetaEvent;
+        liveEventSource.addEventListener("metadata", handleMetaEvent);
+        liveEventSource.addEventListener("song", handleMetaEvent);
+        liveEventSource.onerror = () => {
+          if (liveEventSource) {
+            liveEventSource.close();
+            liveEventSource = null;
+          }
+        };
+      } catch (err) {
+        liveEventSource = null;
+      }
+    }
+
+    async function fetchLiveTrackMetadata() {
+      if (manualSongOverride) return;
+      const mountId = extractZenoMountId(STATION_CONFIG.streamUrl || "");
+      if (!mountId) return;
+
+      connectZenoEventStream(mountId);
+      requestZenoJsonp(mountId);
+
+      const endpoints = [
+        `https://api.zeno.fm/mounts/${encodeURIComponent(mountId)}/metadata?_=${Date.now()}`,
+        `https://zeno.fm/api/v1/mount/${encodeURIComponent(mountId)}/metadata?_=${Date.now()}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://api.zeno.fm/mounts/${mountId}/metadata`)}`,
+        `https://corsproxy.io/?${encodeURIComponent(`https://api.zeno.fm/mounts/${mountId}/metadata`)}`
+      ];
+
+      for (const endpoint of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 5000);
+          const resp = await fetch(endpoint, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timeoutId);
+          if (!resp.ok) continue;
+
+          const rawText = await resp.text();
+          const title = extractTitleFromPayload(rawText);
+          if (title && title.toLowerCase() !== "unknown") {
+            updateNowPlayingDisplay(title);
+            return;
+          }
+        } catch (err) {}
+      }
+    }
+
+    function startMetadataSync() {
+      clearInterval(metadataTimer);
+      fetchLiveTrackMetadata();
+      metadataTimer = setInterval(fetchLiveTrackMetadata, 8000);
+    }
+
+    async function togglePlay() {
+      clearTimeout(reconnectTimer);
+      if (!isPlaying) {
+        try {
+          await connectLiveStream();
+          isPlaying = true;
+          syncPlayVisuals();
+          showToast("Conectado a YH Digital FM en vivo");
+        } catch (err) {
+          isPlaying = false;
+          syncPlayVisuals();
+          showToast("Toca Play nuevamente para iniciar el audio");
+        }
+      } else {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute("src");
+        audioPlayer.load();
+        isPlaying = false;
+        syncPlayVisuals();
+        showToast("Transmisión pausada");
+      }
+    }
+
+    function syncPlayVisuals() {
+      if (isPlaying) {
+        iconPlay.classList.add("hidden");
+        iconPause.classList.remove("hidden");
+        playCenterWrapper.classList.add("is-playing");
+        hostMedallion.classList.add("is-playing");
+      } else {
+        iconPlay.classList.remove("hidden");
+        iconPause.classList.add("hidden");
+        playCenterWrapper.classList.remove("is-playing");
+        hostMedallion.classList.remove("is-playing");
+      }
+    }
+
+    btnPlayPause.addEventListener("click", togglePlay);
+
+    volumeSlider.addEventListener("input", (e) => {
+      audioPlayer.volume = Number(e.target.value) / 100;
+    });
+
+    btnMute.addEventListener("click", () => {
+      if (Number(volumeSlider.value) > 0) {
+        volumeSlider.dataset.last = volumeSlider.value;
+        volumeSlider.value = 0;
+      } else {
+        volumeSlider.value = volumeSlider.dataset.last || 85;
+      }
+      volumeSlider.dispatchEvent(new Event("input"));
+    });
+
+    audioPlayer.addEventListener("error", () => {
+      if (!isPlaying) return;
+      clearTimeout(reconnectTimer);
+      reconnectTimer = setTimeout(() => {
+        if (isPlaying) connectLiveStream().catch(() => {});
+      }, 3500);
+    });
+
+    /* ------------------------------------------------------------------------
+       2. ONDA DE AUDIO SIMÉTRICA DORADA
+       ------------------------------------------------------------------------ */
+    function resizeWaveCanvas() {
+      if (!waveCanvas || !waveCanvas.parentElement) return;
+      const rect = waveCanvas.parentElement.getBoundingClientRect();
+      waveCanvas.width = Math.max(300, Math.floor(rect.width || window.innerWidth - 32));
+      waveCanvas.height = Math.max(48, Math.floor(rect.height || 56));
+    }
+
+    function drawGoldWaveform() {
+      requestAnimationFrame(drawGoldWaveform);
+      if (!waveCtx) return;
+      if (waveCanvas.width === 0 || waveCanvas.height === 0) resizeWaveCanvas();
+
+      waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+
+      const totalBars = Math.min(72, Math.max(44, Math.floor(waveCanvas.width / 7)));
+      const gap = 3;
+      const barWidth = Math.max(2, (waveCanvas.width - gap * (totalBars - 1)) / totalBars);
+      const centerY = waveCanvas.height / 2;
+      const t = Date.now() / 160;
+
+      for (let i = 0; i < totalBars; i++) {
+        const normPos = (i / (totalBars - 1)) * 2 - 1;
+        const envelope = Math.exp(-Math.pow(normPos * 1.45, 2)) * (0.55 + 0.45 * Math.cos(normPos * Math.PI * 2.2));
+
+        let dynamicFactor;
+        if (isPlaying) {
+          const pulse = (Math.sin(i * 0.45 + t) + Math.cos(i * 0.25 - t * 1.3) + 2) / 4;
+          dynamicFactor = 0.28 + pulse * 0.72;
+        } else {
+          dynamicFactor = 0.78;
+        }
+
+        const barHeight = Math.max(4, envelope * dynamicFactor * (waveCanvas.height * 0.92));
+        const x = i * (barWidth + gap);
+        const y = centerY - barHeight / 2;
+        const radius = Math.min(barWidth / 2, barHeight / 2);
+
+        const grad = waveCtx.createLinearGradient(0, y, 0, y + barHeight);
+        grad.addColorStop(0, "rgba(246, 220, 135, 0.30)");
+        grad.addColorStop(0.5, "#F6DC87");
+        grad.addColorStop(1, "rgba(212, 175, 55, 0.30)");
+
+        waveCtx.fillStyle = grad;
+        waveCtx.beginPath();
+        if (typeof waveCtx.roundRect === "function") {
+          waveCtx.roundRect(x, y, barWidth, barHeight, radius);
+        } else {
+          waveCtx.rect(x, y, barWidth, barHeight);
+        }
+        waveCtx.fill();
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       3. CARRUSEL AUTOMÁTICO E INTERACTIVO DE ESPACIO PUBLICITARIO
+       ------------------------------------------------------------------------ */
+    function renderSponsorBanner(index) {
+      const ad = STATION_CONFIG.sponsors[index];
+      if (!ad) return;
+      currentAdIndex = index;
+
+      document.getElementById("sponsorTitle").textContent = ad.name;
+      document.getElementById("sponsorDesc").textContent = ad.desc;
+      document.getElementById("sponsorLogoImg").src = ad.logo;
+      document.getElementById("sponsorCtaLink").href =
+        `https://wa.me/${STATION_CONFIG.whatsapp}?text=${encodeURIComponent(ad.waText)}`;
+
+      const dotsWrap = document.getElementById("adPaginationDots");
+      dotsWrap.innerHTML = "";
+      STATION_CONFIG.sponsors.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.ariaLabel = `Anuncio ${idx + 1}`;
+        dot.className = idx === index
+          ? "w-2.5 h-2.5 rounded-full bg-[#F6DC87] transition-all"
+          : "w-2 h-2 rounded-full bg-white/25 hover:bg-[#F6DC87]/60 transition-all";
+        dot.addEventListener("click", () => {
+          renderSponsorBanner(idx);
+          startSponsorCarousel();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function startSponsorCarousel() {
+      renderSponsorBanner(currentAdIndex);
+      clearInterval(adCarouselTimer);
+      adCarouselTimer = setInterval(() => {
+        const nextIdx = (currentAdIndex + 1) % STATION_CONFIG.sponsors.length;
+        renderSponsorBanner(nextIdx);
+      }, 6000);
+    }
+
+    /* ------------------------------------------------------------------------
+       4. PROGRAMACIÓN AUTOMÁTICA POR HORARIO Y SELECCIÓN DE LOCUTORES
+       ------------------------------------------------------------------------ */
+    function setActiveHostProgram(prog, silent = false) {
+      if (!prog) return;
+      const avatarEl = document.getElementById("hostAvatarImg");
+      if (avatarEl) {
+        avatarEl.onerror = () => {
+          avatarEl.onerror = null;
+          avatarEl.src = buildCabinPortraitSvg(prog.fallbackBadge || prog.hostName);
+        };
+        avatarEl.src = prog.photo;
+      }
+      const labelEl = document.getElementById("hostOnAirLabel");
+      if (labelEl) labelEl.textContent = `Al Aire: ${prog.hostName}`;
+
+      const subEl = document.getElementById("hostProgramSub");
+      if (subEl) subEl.textContent = `En Cabina • ${prog.title}`;
+
+      const genreEl = document.getElementById("genreLabel");
+      if (genreEl) genreEl.textContent = prog.genre;
+
+      const inputHost = document.getElementById("inputHostName");
+      if (inputHost) inputHost.value = prog.hostName;
+
+      const inputProg = document.getElementById("inputProgramName");
+      if (inputProg) inputProg.value = `En Cabina • ${prog.title}`;
+
+      const inputPhoto = document.getElementById("inputHostPhoto");
+      if (inputPhoto) inputPhoto.value = prog.photo;
+
+      if (!silent) {
+        showToast(`Al Aire: ${prog.hostName} (${prog.title})`);
+      }
+    }
+
+    function syncHostByCurrentSchedule(silent = true) {
+      const currentHour = new Date().getHours();
+      const matched = STATION_CONFIG.programs.find(
+        (p) => currentHour >= p.startHour && currentHour < p.endHour
+      ) || STATION_CONFIG.programs[0];
+      setActiveHostProgram(matched, silent);
+    }
+
+    function renderScheduleModal() {
+      const list = document.getElementById("scheduleModalList");
+      list.innerHTML = "";
+      STATION_CONFIG.programs.forEach((prog) => {
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-xl bg-[#0B0A09] border border-[#D4AF37]/30 flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${prog.photo}" alt="${prog.title}" onerror="this.onerror=null; this.src=buildCabinPortraitSvg('${prog.fallbackBadge || "FM"}');" class="w-11 h-11 rounded-full object-cover border-2 border-[#D4AF37]" />
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold text-[#F6DC87]">${prog.time}</p>
+              <p class="text-sm font-bold text-white truncate">${prog.title}</p>
+              <p class="text-[11px] text-[#B8AE9A] truncate">Al Aire: ${prog.hostName}</p>
+            </div>
+          </div>
+          <button type="button" class="tune-btn px-3 py-1.5 rounded-lg ad-cta-gold text-[11px] font-bold shrink-0">Sintonizar</button>
+        `;
+        row.querySelector(".tune-btn").addEventListener("click", () => {
+          setActiveHostProgram(prog, false);
+          closeAllModals();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       5. VENTANAS MODALES, WHATSAPP Y CONFIGURACIÓN
+       ------------------------------------------------------------------------ */
+    function openModalById(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".app-modal").forEach((m) => {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      });
+    }
+
+    function updateWhatsappLinks() {
+      const wa = STATION_CONFIG.whatsapp;
+      document.getElementById("linkWhatsAppIcon").href = `https://wa.me/${wa}?text=Hola%20YH%20Digital%20FM%2C%20les%20escucho%20en%20vivo`;
+      document.getElementById("quickWhatsapp").href = `https://wa.me/${wa}?text=Hola%20YH%20Digital%20FM%2C%20saludos%20a%20cabina`;
+      document.getElementById("socialWhatsappLink").href = `https://wa.me/${wa}`;
+      document.getElementById("linkPhoneCall").href = `tel:+${wa}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    function bindEvent(id, eventName, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(eventName, handler);
+    }
+
+    bindEvent("btnOpenDrawer", "click", () => {
+      document.getElementById("sideDrawerBackdrop")?.classList.remove("hidden");
+    });
+
+    bindEvent("btnCloseDrawer", "click", () => {
+      document.getElementById("sideDrawerBackdrop")?.classList.add("hidden");
+    });
+
+    bindEvent("sideDrawerBackdrop", "click", (e) => {
+      if (e.target.id === "sideDrawerBackdrop") e.currentTarget.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".drawer-action").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("sideDrawerBackdrop")?.classList.add("hidden");
+        openModalById(btn.getAttribute("data-modal"));
+      });
+    });
+
+    bindEvent("btnOpenSongRequest", "click", () => openModalById("songRequestModal"));
+    bindEvent("btnOpenScheduleModal", "click", () => openModalById("scheduleModal"));
+    bindEvent("btnOpenSearch", "click", () => openModalById("scheduleModal"));
+    bindEvent("btnOpenSocialsModal", "click", () => openModalById("socialsModal"));
+    bindEvent("btnWebLink", "click", (e) => {
+      e.preventDefault();
+      openModalById("socialsModal");
+    });
+
+    document.querySelectorAll(".close-modal").forEach((btn) => {
+      btn.addEventListener("click", closeAllModals);
+    });
+
+    document.querySelectorAll(".app-modal").forEach((modalBackdrop) => {
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeAllModals();
+      });
+    });
+
+    bindEvent("btnSendSongRequest", "click", () => {
+      const name = document.getElementById("reqListenerName")?.value.trim() || "Un oyente";
+      const song = document.getElementById("reqSongName")?.value.trim() || "una canción romántica";
+      const ded = document.getElementById("reqDedication")?.value.trim() || "";
+      const msg = `Hola YH Digital FM! Soy ${name} y quiero pedir: ${song}. ${ded}`;
+      window.open(`https://wa.me/${STATION_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      closeAllModals();
+    });
+
+    bindEvent("btnSaveStreamConfig", "click", () => {
+      STATION_CONFIG.streamUrl = document.getElementById("inputStreamUrl")?.value.trim() || STATION_CONFIG.streamUrl;
+      const cleanWa = (document.getElementById("inputWhatsappNum")?.value || "").replace(/\D/g, "");
+      if (cleanWa) STATION_CONFIG.whatsapp = cleanWa;
+
+      const hostName = document.getElementById("inputHostName")?.value.trim();
+      if (hostName) {
+        const labelEl = document.getElementById("hostOnAirLabel");
+        if (labelEl) labelEl.textContent = `Al Aire: ${hostName}`;
+      }
+
+      const programName = document.getElementById("inputProgramName")?.value.trim();
+      if (programName) {
+        const subEl = document.getElementById("hostProgramSub");
+        if (subEl) subEl.textContent = programName;
+      }
+
+      const hostPhoto = document.getElementById("inputHostPhoto")?.value.trim();
+      if (hostPhoto) {
+        const imgEl = document.getElementById("hostAvatarImg");
+        if (imgEl) {
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = CABIN_AVATAR_SVG;
+          };
+          imgEl.src = hostPhoto;
+        }
+      }
+
+      const newSong = document.getElementById("inputSongTitle")?.value.trim();
+      if (newSong) {
+        if (hasLiveMetadata && newSong === "Jose Luis Rodriguez - Agradecido") {
+          manualSongOverride = false;
+          fetchLiveTrackMetadata();
+        } else {
+          manualSongOverride = true;
+          updateNowPlayingDisplay(newSong);
+        }
+      }
+      updateWhatsappLinks();
+      renderSponsorBanner(currentAdIndex);
+      closeAllModals();
+      showToast("Configuración guardada");
+      if (isPlaying) connectLiveStream().catch(() => {});
+    });
+
+    bindEvent("btnShareApp", "click", () => {
+      if (navigator.share) {
+        navigator.share({
+          title: "YH Digital FM — Isla de Margarita",
+          text: "Escucha YH Digital FM en vivo • La que te enamora!",
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        const tempInput = document.createElement("input");
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Enlace copiado para compartir");
+      }
+    });
+
+    function initApp() {
+      resizeWaveCanvas();
+      drawGoldWaveform();
+      syncHostByCurrentSchedule(true);
+      startSponsorCarousel();
+      renderScheduleModal();
+      updateWhatsappLinks();
+      startMetadataSync();
+      setTimeout(resizeWaveCanvas, 150);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+
+    window.addEventListener("load", resizeWaveCanvas);
+    window.addEventListener("resize", resizeWaveCanvas);
+  </script>
+</body>
+</html>
